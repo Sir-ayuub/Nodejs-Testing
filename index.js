@@ -4,7 +4,7 @@ const app = express();
 const path = require("path");
 app.use(express.static("public"));
 app.use(express.urlencoded())
-const con = mysql.createConnection({
+const conn = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "",
