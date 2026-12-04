@@ -1,18 +1,35 @@
-const mysql = require('mysql2')
+const mysql = require("mysql2")
 const express = require("express");
 const app = express();
 const path = require("path");
 app.use(express.static("public"));
-app.use(express.urlencoded())
+app.use(express.urlencoded({extended: true}))
 const conn = mysql.createConnection({
   host: "localhost",
   user: "root",
-  password: "",
-  database: 'godol'
+  password:"",
+  database: "godol",
+  port: 3307
 })
+app.post('/process1', (req,res)=> {
+  sql="insert into students values(null,?,?,?)";
+  name=req.body.txt1; tell=req.body.txt2; email= req.body.txt3;
+  conn.query(sql,[name,tell,email],(err,result)=> {
+    if(err)
+      return `error is ${err}`
+    res.send(result.affectedRows===1 ? `inserted success`: 'failed')
+  })
+})
+app.get('/people', (req,res)=> {
+  res.sendFile(path.join(__dirname,"people.html"))
+})
+
+
 app.get('/person',(req,res) => {
     res.sendFile(path.join(__dirname,('person.html')))
 })
+
+
 app.post('/process',(req,res) => {
     name= req.body.txt1
     tell=req.body.txt2
