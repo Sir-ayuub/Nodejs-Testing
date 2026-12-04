@@ -4,6 +4,7 @@ const app = express();
 const path = require("path");
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true}))
+app.use(express.json())
 const conn = mysql.createConnection({
   host: "localhost",
   user: "root",
@@ -19,11 +20,19 @@ app.post('/process1', (req,res)=> {
       return `error is ${err}`
     res.send(result.affectedRows===1 ? `inserted success`: 'failed')
   })
+  conn.end()
 })
 app.get('/people', (req,res)=> {
   res.sendFile(path.join(__dirname,"people.html"))
 })
-
+app.get('/loadData',(req,res) => {
+    sql= 'select * from students order by id desc limit 5';
+    conn.query(sql,(err,result) => {
+      if(err)
+        return res.json({'msg': `error is ${err}`})
+      res.json(result)
+    })
+})
 
 app.get('/person',(req,res) => {
     res.sendFile(path.join(__dirname,('person.html')))
