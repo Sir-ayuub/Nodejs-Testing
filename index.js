@@ -1,3 +1,4 @@
+const multer = require('multer')
 const mysql = require("mysql2")
 const express = require("express");
 const app = express();
@@ -5,6 +6,14 @@ const path = require("path");
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
+  const storage = multer.diskStorage({
+    destination: (req,file,getFile)=>getFile(null,'public/images'),
+    filename:(req,file,getFile)=> getFile(null,file.originalname)
+  })
+const upload1=multer({storage})
+
+
+
 const conn = mysql.createConnection({
   host: "localhost",
   user: "root",
