@@ -6,6 +6,7 @@ const path = require("path");
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
+
   const storage = multer.diskStorage({
     destination: (req,file,getFile)=>getFile(null,'public/images'),
     filename:(req,file,getFile)=> getFile(null,file.originalname)
