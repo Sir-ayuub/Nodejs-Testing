@@ -12,9 +12,6 @@ app.use(express.json())
     filename:(req,file,getFile)=> getFile(null,file.originalname)
   })
 const upload1=multer({storage})
-
-
-
 const conn = mysql.createConnection({
   host: "localhost",
   user: "root",
@@ -22,6 +19,15 @@ const conn = mysql.createConnection({
   database: "godol",
   port: 3307
 })
+app.get('/upload1',(req,res) => {
+  res.sendFile(path.join(__dirname,"upload.html"))
+})
+
+app.post('/upload',upload1.single('txtfile'),(req,res) => {
+  res.send('uploaded success')
+})
+
+
 app.post('/process1', (req,res)=> {
   sql="insert into students values(null,?,?,?)";
   name=req.body.txt1; tell=req.body.txt2; email= req.body.txt3;
