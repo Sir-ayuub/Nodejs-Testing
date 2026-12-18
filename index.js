@@ -24,7 +24,7 @@ app.get('/upload1',(req,res) => {
 })
 
 app.post('/upload',upload1.single('txtfile'),(req,res) => {
-  res.send('uploaded success')
+  res.send('uploaded success!')
 })
 app.post('/process1', (req,res)=> {
   sql="insert into students values(null,?,?,?)";
